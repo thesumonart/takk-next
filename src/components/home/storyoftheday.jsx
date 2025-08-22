@@ -13,7 +13,7 @@ const storyoftheday = () => {
         <div className="">
             <h1 className='font-helvetica font-normal mb-6 
                  text-2xl sm:text-3xl md:text-4xl lg:text-5xl 
-                 xl:w-[1100px] w-full leading-tight '>Elizabeth is Walking Again After Her Injury Because <span className='text-[#F59700]'>People Like You Cared</span> an Initiative to Support.</h1>
+                 xl:w-[1100px] w-full leading-tight '>Elizabeth is Walking Again After Her Injury Because <span className='text-[#F59700] font-bold'>People Like You Cared</span> an Initiative to Support.</h1>
 
         </div>
 
