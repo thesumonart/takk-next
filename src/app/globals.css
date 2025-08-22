@@ -152,3 +152,24 @@ body {
     @apply bg-background text-foreground;
   }
 }
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.infinite-scroll-wrapper {
+  display: flex;
+  gap: 2rem; /* space between logos */
+  white-space: nowrap;
+  animation: infinite-scroll 25s linear infinite;
+}
+
+.infinite-scroll-container {
+  overflow: hidden; /* hides everything outside container */
+  position: relative;
+  width: 100%;
+}
