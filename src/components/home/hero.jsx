@@ -56,7 +56,7 @@ const Hero = () => {
               className="w-full flex-shrink-0 h-full relative py-16 px-4 md:py-24 lg:py-32 bg-cover bg-center"
               style={{ backgroundImage: `url(${slide.heroImage})` }}
             >
-              <div className="container mx-auto relative z-20">
+              <div className="container mx-auto px-4  lg:px-16 relative z-20">
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
                   {/* Left Content */}
                   <div className="space-y-8">
@@ -64,7 +64,7 @@ const Hero = () => {
                       <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-helvetica font-bold text-white leading-tight mb-4 w-full xl:w-[895px]">
                         {slide.heroTitle}
                       </h1>
-                      <div className="w-24 md:w-80 xl:w-[600px] h-1 bg-[#FFBA49] mb-8"></div>
+                      <div className="w-55 md:w-80 xl:w-[600px] h-1 bg-[#FFBA49] mb-8"></div>
                       <p className="text-base sm:text-lg md:text-xl lg:text-[24px] leading-relaxed text-white/90 font-palatino font-normal max-w-full">
                         {slide.heroText}
                       </p>

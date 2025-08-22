@@ -17,7 +17,7 @@ export default function Header() {
 
   return (
     <nav className="bg-[#FFBA49] px-4 py-4 relative z-50">
-      <div className="container mx-auto ">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-16">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex-shrink-0">

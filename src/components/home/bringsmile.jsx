@@ -69,7 +69,7 @@ const BringSmile = () => {
   const progressPercentage = ((currentSlide + 1) / initiativeData.length) * 100
 
   return (
-    <div className="container mx-auto">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-16 mb-[100px]">
       <div className="flex flex-col items-start gap-8 relative">
         <header className="flex items-end justify-between relative self-stretch w-full">
           <div className="relative w-[886px] mt-[-1.00px]  font-normal text-transparent text-5xl tracking-[0] leading-[52.8px]">
@@ -117,10 +117,10 @@ const BringSmile = () => {
                               index === currentSlide ? "!bg-[#088E567A] backdrop-blur-[80px] text-white" : "bg-[#088E567A] text-white backdrop-blur-[80px]"
                             } transition-colors duration-500`}
                           >
-                            <h2 className="relative self-stretch mt-[-1.00px] [font-family:'Helvetica_Neue-Medium',Helvetica] font-medium text-5xl tracking-[0] leading-[48px]">
+                            <h2 className="relative  mt-[-1.00px] font-helvetica font-medium text-5xl tracking-[0] leading-[48px]">
                               {initiative.title}
                             </h2>
-                            <p className="relative self-stretch [font-family:'Palatino_Linotype-Regular',Helvetica] font-normal text-2xl tracking-[0] leading-[28.8px]">
+                            <p className="relative font-palatino font-normal text-2xl tracking-[0] leading-[28.8px]">
                               {initiative.description}
                             </p>
                             <div className="inline-flex items-center gap-3 relative">
