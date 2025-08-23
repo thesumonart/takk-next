@@ -24,21 +24,21 @@ export default function CommunitiesSection() {
             </div>
 
             {/* Show All Link */}
-            <div className="inline-flex items-center gap-2 relative">
-              <div className="inline-flex flex-col items-start relative">
-                <Link href="/">
-                  <div className="relative w-fit mt-[-1.00px] font-helvetica font-medium text-[#088e56] text-base sm:text-lg">
-                    Show All
-                  </div>
-                </Link>
-                <img
-                  className="relative w-3 h-px mb-[-0.50px] object-cover"
-                  alt="Vector"
-                  src="/vector-1.svg"
-                />
-              </div>
-              <ArrowRightIcon className="relative w-6 h-6 text-[#088e56]" />
-            </div>
+             <div className="inline-flex items-center gap-2 relative group cursor-pointer">
+  <div className="inline-flex flex-col items-start relative">
+    <Link href="/">
+      <div className="relative w-fit font-helvetica font-medium text-[#088e56] text-lg leading-[18px] whitespace-nowrap transition-colors duration-300 group-hover:text-[#065c3d]">
+        Show All
+      </div>
+    </Link>
+    <img className="relative w-3 h-px object-cover" alt="Vector" src="/vector-1.svg" />
+  </div>
+
+  {/* Arrow animation */}
+  <ArrowRightIcon
+    className="relative w-6 h-6 text-[#088e56] transform transition-transform duration-300 ease-out group-hover:translate-x-2 active:translate-x-3"
+  />
+</div>
           </div>
 
           {/* Community Cards */}
@@ -145,22 +145,25 @@ export default function CommunitiesSection() {
 
           {/* Navigation */}
           <div className="flex justify-center items-center gap-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="flex w-10 h-10 sm:w-12 sm:h-12 items-center justify-center text-[#088E56] gap-3.5 p-3.5 relative bg-[#088e560a] rounded-full overflow-hidden hover:bg-[#088e5615]"
-            >
-              <HiOutlineArrowLeft className="w-5 h-5" />
-            </Button>
-            <span className="text-gray-500 text-xs sm:text-sm">1 / 3</span>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="flex w-10 h-10 sm:w-12 sm:h-12 items-center justify-center text-[#088E56] gap-3.5 p-3.5 relative bg-[#088e560a] rounded-full overflow-hidden hover:bg-[#088e5615]"
-            >
-              <HiOutlineArrowRight className="w-5 h-5" />
-            </Button>
-          </div>
+  <Button
+    variant="ghost"
+    size="icon"
+    className="group flex w-10 h-10 sm:w-12 sm:h-12 items-center justify-center text-[#088E56] gap-3.5 p-3.5 relative bg-[#088e560a] rounded-full overflow-hidden hover:bg-[#088e5615]"
+  >
+    <HiOutlineArrowLeft className="w-5 h-5 transform transition-transform duration-300 ease-out group-hover:-translate-x-1" />
+  </Button>
+
+  <span className="text-gray-500 text-xs sm:text-sm">1 / 3</span>
+
+  <Button
+    variant="ghost"
+    size="icon"
+    className="group flex w-10 h-10 sm:w-12 sm:h-12 items-center justify-center text-[#088E56] gap-3.5 p-3.5 relative bg-[#088e560a] rounded-full overflow-hidden hover:bg-[#088e5615]"
+  >
+    <HiOutlineArrowRight className="w-5 h-5 transform transition-transform duration-300 ease-out group-hover:translate-x-1" />
+  </Button>
+</div>
+
         </div>
       </section>
     </div>

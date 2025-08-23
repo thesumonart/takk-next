@@ -42,7 +42,7 @@ const Footer = () => {
               {["Home", "Fundraise", "Donate", "Communities", "Privacy Policy"].map(
                 (item, idx) => (
                   <li key={idx}>
-                    <Link href="#" className="hover:underline">
+                    <Link href="#" className="">
                       {item}
                     </Link>
                   </li>
