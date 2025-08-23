@@ -5,6 +5,7 @@ import BringSmile from '@/components/home/bringsmile'
 import StoryOfTheDay from '@/components/home/storyoftheday'
 import JoinCommunities from '@/components/home/joincommunities'
 import Partner from '@/components/home/partner'
+import Footer from '@/components/home/footer'
 
 const page = () => {
   return (
@@ -15,6 +16,7 @@ const page = () => {
       <StoryOfTheDay/>
       <JoinCommunities/>
       <Partner/>
+      <Footer/>
 
 
       

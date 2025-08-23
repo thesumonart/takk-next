@@ -39,7 +39,7 @@ const Partner = () => {
       </div>
 
       {/* Infinite scrolling logos with overlay */}
-      <div className="relative w-full overflow-hidden mt-12">
+      <div className="relative w-full overflow-hidden mb-10 mt-12">
         {/* Gradient overlays */}
         <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent pointer-events-none z-10"></div>
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent pointer-events-none z-10"></div>
