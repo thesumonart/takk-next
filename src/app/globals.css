@@ -161,15 +161,9 @@ body {
   }
 }
 
-.infinite-scroll-wrapper {
+.animate-infinite-scroll {
   display: flex;
-  gap: 2rem; /* space between logos */
-  white-space: nowrap;
-  animation: infinite-scroll 25s linear infinite;
+  width: max-content;
+  animation: infinite-scroll 150s linear infinite;
 }
 
-.infinite-scroll-container {
-  overflow: hidden; /* hides everything outside container */
-  position: relative;
-  width: 100%;
-}
