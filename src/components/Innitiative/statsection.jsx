@@ -18,7 +18,7 @@ const StatSection = () => {
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 w-full">
+    <div className="grid grid-cols-2 md:grid-cols-4 mb-[100px] w-full">
       {stats.map((item, index) => (
         <StatCard key={index} stat={item.stat} label={item.label} gradient={item.gradient} />
       ))}
