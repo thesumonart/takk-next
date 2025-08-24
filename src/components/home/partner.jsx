@@ -30,12 +30,21 @@ const Partner = () => {
         </div>
 
         {/* Button */}
-        <div className="mt-6">
-          <Button className="flex gap-2 rounded-full bg-[#088E56] p-6 hover:bg-[#0AA668] transition">
-            <span>Become a Partner</span>
-            <LuCircleArrowRight size={24} />
-          </Button>
-        </div>
+       <div className="mt-6">
+  <Button className="relative w-[200px] gap-2 rounded-full bg-[#088E56] p-6 hover:bg-[#0AA668] transition-all duration-300 inline-flex flex-col items-center group">
+    <div className="flex items-center gap-2">
+      <span>Become a Partner</span>
+      <LuCircleArrowRight 
+        size={24} 
+        className="transform transition-transform duration-300 ease-out group-hover:translate-x-2 group-active:translate-x-3" 
+      />
+    </div>
+    {/* Vector line under the text */}
+    <img className="w-4 h-px -mt-1.5 -ml-30 object-cover" src="/vector-1.svg" alt="Vector" />
+  </Button>
+</div>
+
+
       </div>
 
       {/* Infinite scrolling logos with overlay */}
