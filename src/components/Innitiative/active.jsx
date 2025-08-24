@@ -1,13 +1,25 @@
-import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
-import React from "react";
+"use client"
+import { ArrowRightIcon } from "lucide-react";
+import React, { useState } from "react";
+import { FaCaretDown } from "react-icons/fa";
+import { IoCheckmarkSharp } from "react-icons/io5"; 
+import { IoMdClose } from "react-icons/io";
+
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent } from "../../components/ui/card";
+import Link from "next/link";
 
 const filterOptions = [
-  { label: "Tags", count: 2, hasCount: true },
-  { label: "Author", count: 2, hasCount: true },
-  { label: "Location", count: null, hasCount: false },
+  { label: "My Tags", hasCaret: true },
+];
+
+const peopleData = [
+  { id: 1, name: "Ashlynn Saris" },
+  { id: 2, name: "James Donin" },
+  { id: 3, name: "Jaxon Philips" },
+  { id: 4, name: "Marcus Rhiel Madsen" },
+  { id: 5, name: "Maren Kenter" },
 ];
 
 const initiativeData = [
@@ -60,45 +72,97 @@ const initiativeData = [
 ];
 
 const Active = () => {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState([]);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen((prev) => !prev);
+  };
+
+  const handlePersonClick = (personName) => {
+    setSelectedPeople((prevSelected) => {
+      if (prevSelected.includes(personName)) {
+        return prevSelected.filter((name) => name !== personName);
+      } else {
+        return [...prevSelected, personName];
+      }
+    });
+  };
+
+  const removePerson = (personName) => {
+    setSelectedPeople((prevSelected) => prevSelected.filter((name) => name !== personName));
+  };
+
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-16 mb-16">
-      <div className="flex flex-col w-full gap-20">
-        {/* Header */}
-        <header className="pl-4 sm:pl-6 lg:pl-0">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#131614] leading-snug">
-            Active Initiatives
-          </h1>
-        </header>
-
-        {/* Filters */}
-        <nav className="flex flex-wrap gap-2 sm:gap-4 py-2 w-full bg-white border-t border-b border-[#00000029] rounded-lg">
-          {filterOptions.map((option, index) => (
-            <div
-              key={option.label}
-              className={`flex items-center gap-2 px-4 py-2 flex-1 min-w-[120px] ${
-                index < filterOptions.length - 1
-                  ? "border-r border-[#00000029]"
-                  : ""
-              }`}
-            >
-              <div className="flex items-center gap-2 flex-1">
-                <span className="font-medium text-black text-sm sm:text-base">
-                  {option.label}
-                </span>
-                {option.hasCount && (
-                  <Badge className="flex w-5 h-5 items-center justify-center bg-[#ffba49] rounded-full">
-                    <span className="font-medium text-black text-xs sm:text-sm">
-                      {option.count}
-                    </span>
-                  </Badge>
-                )}
-              </div>
-              <ChevronDownIcon className="w-4 h-4" />
+    <div className="mb-16">
+      {/* Filters */}
+      <div className="w-full bg-white border-t border-b border-[#00000029] mb-9 py-2">
+        <div className="container mx-auto flex flex-wrap px-4 sm:px-6 lg:px-16 gap-2 sm:gap-4">
+          <div className="relative flex items-center gap-2 pr-4 min-w-[120px] cursor-pointer" onClick={toggleDropdown}>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-black text-sm font-helvetica sm:text-base">
+                My Tags
+              </span>
+              {selectedPeople.length > 0 && (
+                <Badge className="flex w-5 h-5 items-center justify-center bg-[#ffba49] rounded-full">
+                  <span className="font-medium text-black text-xs sm:text-sm">
+                    {selectedPeople.length}
+                  </span>
+                </Badge>
+              )}
             </div>
-          ))}
-        </nav>
+            <FaCaretDown className="w-4 h-4 text-[#000000] transition-transform duration-300" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}/>
+            
+            {/* Dropdown Menu */}
+            {isDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-[280px] bg-white  rounded-md shadow-lg z-10 ">
+                {peopleData.map((person) => {
+                  const isSelected = selectedPeople.includes(person.name);
+                  return (
+                    <div
+                      key={person.id}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePersonClick(person.name);
+                      }}
+                      className={`flex items-center gap-2 px-4 py-3 cursor-pointer transition-colors duration-200
+                        ${isSelected ? 'bg-[#088E5614] ' : 'bg-white border border-transparent hover:bg-gray-50'}`}
+                    >
+                      <div className={`w-5 h-5 flex items-center justify-center border-2 rounded ${isSelected ? 'border-[#088E56] bg-[#088E56]' : 'border-gray-300'}`}>
+                        {isSelected && <IoCheckmarkSharp className="w-4 h-4 text-white" />}
+                      </div>
+                      <span className="text-black font-helvetica text-base">{person.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          {/* Render selected people as badges */}
+          {selectedPeople.map((person) => (
+            <Badge key={person} className="flex items-center gap-2 px-3 py-2 bg-[#e9f2ee] rounded-full text-[#131614] font-helvetica font-medium text-sm">
+              <span>{person}</span>
+              <button 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  removePerson(person);
+                }}
+                className="ml-1"
+              >
+                {/* Close icon */}
+                <div className="w-[13px] h-[13px] flex items-center justify-center bg-[#0000003D]/[0.8] rounded-full hover:bg-[#0000003D]/[0.24] cursor-pointer">
+  <IoMdClose className="w-[10px] h-[10px] text-white -ml-[0.5px]" />
+</div>
 
-        {/* Initiatives Section */}
+
+              </button>
+            </Badge>
+          ))}
+        </div>
+      </div>
+
+      {/* Initiatives Section */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-16">
         <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           {initiativeData.map((initiative) => (
             <Card
@@ -111,39 +175,37 @@ const Active = () => {
                 alt={initiative.title}
               />
 
-              <CardContent className="flex flex-col w-full items-start gap-4 p-4 sm:p-6 -mt-8 bg-[#ffedd1] rounded-lg border-4 border-white">
-                <h3 className="text-lg sm:text-xl font-helvetica lg:text-2xl font-medium text-[#131614]">
+              <CardContent className="group flex flex-col w-full items-start gap-4 p-4 sm:p-6 -mt-8 bg-[#ffedd1] hover:bg-[#088E56] duration-500 ease-in-out rounded-lg border-4 border-white">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-helvetica font-medium text-[#131614] group-hover:text-white transition-colors duration-500">
                   {initiative.title}
                 </h3>
-                <p className="text-sm sm:text-base font-palatino text-[#39413c] leading-relaxed">
+                <p className="text-sm sm:text-base font-palatino text-[#39413c] leading-relaxed group-hover:text-white transition-colors duration-500">
                   {initiative.description}
                 </p>
 
                 <div className="flex items-center justify-between w-full mt-2">
-                  <Button
-                    variant="link"
-                    className="flex items-center gap-2 p-0 h-auto"
-                  >
-                    <div className="flex flex-col items-start">
-                      <span className="font-bold font-helvetica text-[#2e7c7c] text-sm sm:text-base">
-                        Explore More
-                      </span>
-                      <img
-                        src="/vector-1.svg"
-                        alt="Vector"
-                        className="w-2 h-px"
-                      />
-                    </div>
-                    <ArrowRightIcon className="w-4 sm:w-5 h-4 sm:h-5 text-[#2e7c7c]" />
-                  </Button>
+                  <Link href="">
+                    <Button
+                      variant="link"
+                      className="flex items-center gap-2 p-0 h-auto group"
+                    >
+                      <div className="flex flex-col items-start">
+                        <span className="font-bold font-helvetica text-[#2e7c7c] text-sm sm:text-base group-hover:text-white transition-colors duration-500">
+                          Explore More
+                        </span>
+                        <div className="w-4 h-[2px] bg-[#2e7c7c] group-hover:bg-white transition-colors duration-500" />
+                      </div>
 
+                      <ArrowRightIcon className="w-4 sm:w-5 h-4 sm:h-5 text-[#2e7c7c] group-hover:text-white transition-colors duration-500 transform ease-out group-hover:translate-x-1" />
+                    </Button>
+                  </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
                     <img
                       src={initiative.author.avatar}
                       alt={initiative.author.name}
                       className="w-6 sm:w-8 h-6 sm:h-8 rounded-full object-cover"
                     />
-                    <span className="text-black font-helvetica text-xs sm:text-sm">
+                    <span className="text-black font-helvetica text-xs sm:text-sm group-hover:text-white transition-colors duration-500">
                       {initiative.author.name}
                     </span>
                   </div>
@@ -152,18 +214,6 @@ const Active = () => {
             </Card>
           ))}
         </section>
-
-        {/* Load More Button */}
-        <div className="flex justify-center w-full ">
-          <Button className="flex items-center gap-2 px-6 py-3 sm:py-4 bg-[#088e56] rounded-full hover:bg-[#088e56]/90">
-            <div className="flex flex-col items-start">
-              <span className="text-white text-base sm:text-lg font-medium">
-                Load More
-              </span>
-              <img src="/vector-1.svg" alt="Vector" className="w-3 h-px" />
-            </div>
-          </Button>
-        </div>
       </div>
     </div>
   );
